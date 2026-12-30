@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>T Coin</title>
+<style>
+body{background:#0b0b12;color:white;text-align:center;font-family:Arial;margin:0;padding:20px}
+#bal{font-size:42px;font-weight:bold;margin:20px}
+#coin{width:230px;height:230px;border-radius:50%;border:10px solid #ffcf3f;background:radial-gradient(circle,#ffe27a,#f5a623);font-size:110px;font-weight:bold;color:#7a4b00;margin:30px auto;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;box-shadow:0 0 40px #f5a623}
+#coin:active{transform:scale(.96)}
+.plus{position:absolute;color:#ffcf3f;font-size:28px;font-weight:bold;animation:up 1s forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-90px);opacity:0}}
+</style>
+</head>
+<body>
+<h1>🪙 T Coin</h1>
+<div id="bal">0</div>
+<div>Level <span id="lvl">1</span></div>
+<div id="coin">T</div>
+<div>⚡ <span id="en">1000</span>/1000</div>
+<script>
+let bal=+localStorage.getItem('bal')||0;
+let en=+localStorage.getItem('en')||1000;
+const B=document.getElementById('bal'),E=document.getElementById('en'),L=document.getElementById('lvl'),C=document.getElementById('coin');
+function show(){B.textContent=bal.toLocaleString();E.textContent=en;L.textContent=Math.floor(bal/5000)+1;localStorage.setItem('bal',bal);localStorage.setItem('en',en)}
+C.onclick=e=>{if(en<=0)return;bal++;en--;show();let p=document.createElement('div');p.className='plus';p.textContent='+1';p.style.left=e.clientX+'px';p.style.top=e.clientY+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),1000);if(window.Telegram&&Telegram.WebApp.HapticFeedback)Telegram.WebApp.HapticFeedback.impactOccurred('light')};
+setInterval(()=>{if(en<1000){en++;show()}},2000);
+show();
+if(window.Telegram)Telegram.WebApp.ready();
+</script>
+</body>
+</html>
